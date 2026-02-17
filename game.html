@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Гонка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 class="center" id="countdown">Готовься!</h2>
+
+<div id="road">
+    <div class="road-layer layer-back"></div>
+    <div class="road-layer layer-front"></div>
+
+    <!-- Полосы -->
+    <div class="road-line"></div>
+
+    <!-- Игроки -->
+    <div id="car1" class="car"></div>
+    <div id="car2" class="car"></div>
+
+    <!-- Препятствия / другие машины -->
+    <div class="obstacle" id="obs1"></div>
+    <div class="obstacle" id="obs2"></div>
+</div>
+
+<p class="center" id="winner"></p>
+
+<div class="center">
+    <button onclick="location.href='index.html'">🔙 Меню</button>
+    <button onclick="location.reload()">🔁 Заново</button>
+</div>
+
+<audio id="startSound" src="sounds/start.mp3"></audio>
+<audio id="winSound" src="sounds/win.mp3"></audio>
+
+<script src="game.js"></script>
+</body>
+</html>

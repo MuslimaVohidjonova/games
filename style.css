@@ -1,0 +1,32 @@
+body { margin:0; background:linear-gradient(#1a1a1a,#111); color:white; font-family:Arial;}
+.center{text-align:center;}
+button{padding:16px 32px;font-size:20px;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(45deg,#ff9800,#ffc107);color:black;transition:0.3s;}
+button:hover{transform:scale(1.1);background:linear-gradient(45deg,#ffc107,#ffeb3b);}
+.menu-buttons{display:flex;flex-direction:column;gap:20px;align-items:center;margin-top:50px;}
+
+/* ДОРОГА */
+#road{position:relative;width:360px;height:520px;margin:20px auto;overflow:hidden;border-radius:20px;border:6px solid #777;background:#2b2b2b;}
+
+/* Параллакс-слои */
+.road-layer{position:absolute;width:100%;height:200%;background-repeat:repeat-y;left:0;top:0;}
+.layer-back{background:url('https://i.ibb.co/3mGzRHz/city-left.png') left repeat-y, url('https://i.ibb.co/3mGzRHz/city-right.png') right repeat-y; background-size:80px 100%; animation:backMove 5s linear infinite; z-index:0;}
+.layer-front{background:#2b2b2b; animation:frontMove 2s linear infinite; z-index:1;}
+
+@keyframes backMove{0%{background-position-y:0;}100%{background-position-y:520px;}}
+@keyframes frontMove{0%{background-position-y:0;}100%{background-position-y:520px;}}
+
+/* ПОЛОСЫ */
+.road-line{position:absolute;left:50%;width:8px;height:400%;background:repeating-linear-gradient(yellow 0 20px,transparent 20px 40px);transform:translateX(-50%);animation:roadMove 1s linear infinite;z-index:2;}
+@keyframes roadMove{from{top:-300%;}to{top:0;}}
+
+/* МАШИНЫ */
+.car{position:absolute;font-size:38px;bottom:20px;transition:bottom 0.08s linear;}
+#car1{left:100px;z-index:3;}
+#car2{right:100px;z-index:3;}
+
+/* ПРЕПЯТСТВИЯ */
+.obstacle{position:absolute;width:40px;height:60px;background-color:red;bottom:520px;left:50%;transform:translateX(-50%);border-radius:6px;z-index:2;}
+
+/* Текст */
+#countdown{font-size:36px;}
+#winner{font-size:28px;color:#00e676;font-weight:bold;}
